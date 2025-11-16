@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>פראג שלנו ♡</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #ffb5d6;
+        --primary-dark: #ff8fb8;
+        --secondary: #c5a3ff;
+        --accent: #ffd4a3;
+        --bg: #fff8f3;
+        --card-bg: #ffffff;
+        --text: #2d2d2d;
+        --text-light: #6b6b6b;
+        --shadow: rgba(255, 181, 214, 0.15);
+        --border: rgba(255, 181, 214, 0.2);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Assistant",
+          "Heebo", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #fff8f3 0%,
+          #ffe8f0 50%,
+          #f8f0ff 100%
+        );
+        color: var(--text);
+        min-height: 100vh;
+        padding: 0;
+        overflow-x: hidden;
+      }
+
+      /* Header */
+      header {
+        background: transparent;
+        padding: 20px 24px;
+        position: relative;
+      }
+
+      .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 4px 15px var(--shadow);
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: 600;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--secondary)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-align: center;
+      }
+
+      .sub {
+        color: var(--text-light);
+        font-size: 13px;
+        margin-top: 2px;
+        text-align: center;
+      }
+
+      /* Hamburger Menu */
+      .menu-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1001;
+        background: rgba(255, 255, 255, 0.95);
+        border: none;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .menu-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(7px, 7px);
+      }
+
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+
+      /* Side Menu */
+      .side-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 380px;
+        height: 100vh;
+        background: transparent;
+        backdrop-filter: none;
+        box-shadow: none;
+        transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        z-index: 1000;
+        overflow-y: auto;
+        padding: 80px 24px 24px;
+      }
+
+      .side-menu.active {
+        right: 0;
+      }
+
+      .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 999;
+      }
+
+      .menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Main Content */
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 24px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 24px;
+        padding: 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 30px var(--shadow);
+        border: 1px solid var(--border);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 40px var(--shadow);
+      }
+
+      .day-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid rgba(255, 181, 214, 0.15);
+      }
+
+      .day-title h2 {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .day-icon {
+        font-size: 26px;
+      }
+
+      .time {
+        color: var(--text-light);
+        font-size: 13px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.1),
+          rgba(197, 163, 255, 0.1)
+        );
+        padding: 6px 12px;
+        border-radius: 12px;
+      }
+
+      .item {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.05),
+          rgba(197, 163, 255, 0.05)
+        );
+        border: 1px solid var(--border);
+        padding: 18px;
+        border-radius: 16px;
+        margin: 12px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        transition: all 0.3s ease;
+      }
+
+      .item:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.1),
+          rgba(197, 163, 255, 0.1)
+        );
+        transform: translateX(-4px);
+        box-shadow: 4px 4px 15px var(--shadow);
+      }
+
+      .item .left {
+        flex: 1;
+      }
+
+      .item strong {
+        font-size: 16px;
+        color: var(--text);
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .item .meta {
+        color: var(--text-light);
+        font-size: 14px;
+      }
+
+      .item a.link {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 10px 20px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+      }
+
+      .item a.link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 181, 214, 0.4);
+      }
+
+      /* Menu Cards */
+      .menu-card {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 12px;
+        padding: 18px 24px;
+        margin-bottom: 12px;
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+        border: none;
+        transition: all 0.3s ease;
+      }
+      
+      .menu-card:hover {
+        transform: translateX(-5px);
+        box-shadow: 0 6px 20px rgba(255, 181, 214, 0.5);
+      }
+
+      .menu-card h3 {
+        font-size: 16px;
+        margin: 0;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: bold;
+      }
+
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .list > div {
+        padding: 12px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.05),
+          rgba(197, 163, 255, 0.05)
+        );
+        border-radius: 12px;
+        font-size: 14px;
+        color: var(--text);
+      }
+
+      .list strong {
+        color: var(--text);
+      }
+
+      .map-link {
+        color: var(--primary-dark);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .small {
+        font-size: 13px;
+        color: var(--text-light);
+        line-height: 1.6;
+      }
+
+      .badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        margin: 4px;
+      }
+
+      ul {
+        list-style: none;
+        padding-right: 0;
+      }
+
+      ul li {
+        padding: 8px 0;
+        padding-right: 20px;
+        position: relative;
+        color: var(--text-light);
+      }
+
+      ul li::before {
+        content: "♡";
+        position: absolute;
+        right: 0;
+        color: var(--primary);
+        font-size: 14px;
+      }
+
+      /* Countdown Section */
+      .countdown-section {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        padding: 32px 24px;
+        margin: -40px -24px 40px -24px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 8px 30px var(--shadow);
+        border-radius: 32px;
+      }
+
+      .countdown-title {
+        font-size: 18px;
+        margin-bottom: 16px;
+        font-weight: 500;
+        opacity: 0.95;
+      }
+
+      .countdown-container {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .countdown-box {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 16px 20px;
+        min-width: 80px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+      }
+
+      .countdown-number {
+        font-size: 32px;
+        font-weight: 700;
+        display: block;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      .countdown-label {
+        font-size: 13px;
+        opacity: 0.9;
+      }
+
+      .countdown-subtitle {
+        margin-top: 16px;
+        font-size: 14px;
+        opacity: 0.85;
+      }
+
+      /* Photo Upload Section */
+      .photo-upload {
+        margin-top: 24px;
+        padding: 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.1),
+          rgba(197, 163, 255, 0.1)
+        );
+        border: 2px dashed var(--border);
+        border-radius: 16px;
+        text-align: center;
+      }
+
+      .photo-upload h4 {
+        font-size: 16px;
+        margin-bottom: 12px;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .upload-btn {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+      }
+
+      .upload-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 181, 214, 0.4);
+      }
+
+      .photo-preview {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .photo-preview img {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        transition: transform 0.3s ease;
+      }
+
+      .photo-preview img:hover {
+        transform: scale(1.05);
+      }
+
+      .photo-count {
+        font-size: 13px;
+        color: var(--text-light);
+        margin-top: 8px;
+      }
+
+
+
+      /* Gallery Modal */
+      .gallery-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .gallery-modal.active {
+        display: flex;
+      }
+
+      .gallery-content {
+        width: 90%;
+        max-width: 1200px;
+        height: 90%;
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      .gallery-close {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .gallery-close:hover {
+        transform: rotate(90deg);
+        background: var(--primary-dark);
+      }
+
+      .gallery-title {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 32px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--secondary)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery-item {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px var(--shadow);
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.05);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+
+      .gallery-item-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        color: white;
+        padding: 16px;
+        font-size: 14px;
+      }
+
+      @media (max-width: 768px) {
+        .side-menu {
+          width: 100%;
+          right: -100%;
+        }
+
+        .time {
+          font-size: 11px;
+          padding: 4px 8px;
+        }
+
+        .item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .item a.link {
+          width: 100%;
+          text-align: center;
+        }
+
+        .countdown-section {
+          margin: -40px -16px 24px -16px;
+          padding: 24px 16px;
+        }
+
+        .countdown-box {
+          min-width: 70px;
+          padding: 12px 16px;
+        }
+
+        .countdown-number {
+          font-size: 28px;
+        }
+
+
+
+        .gallery-content {
+          width: 95%;
+          height: 95%;
+          padding: 20px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="תפריט">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <header>
+      <div class="header-content">
+        <div class="brand">
+          <div class="logo">♡</div>
+          <div>
+            <h1>נריה וריבקי טסים לפראג ♡</h1>
+            <div class="sub">23–27 בנובמבר 2025</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Side Menu -->
+    <aside class="side-menu" id="sideMenu">
+      <div class="menu-card">
+        <a
+          href="restaurants.html"
+          class="menu-link"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <h3 style="display: flex; align-items: center; gap: 8px">
+            🍽️ מסעדות ומאפיות כשרות <span style="font-size: 20px">→</span>
+          </h3>
+        </a>
+      </div>
+
+      <div class="menu-card">
+        <a
+          href="transport.html"
+          class="menu-link"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <h3 style="display: flex; align-items: center; gap: 8px">
+            🚇 תחבורה ציבורית <span style="font-size: 20px">→</span>
+          </h3>
+        </a>
+      </div>
+
+      <div class="menu-card">
+        <a
+          href="expenses.html"
+          class="menu-link"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <h3 style="display: flex; align-items: center; gap: 8px">
+            💰 מחשבון הוצאות <span style="font-size: 20px">→</span>
+          </h3>
+        </a>
+      </div>
+
+      <div class="menu-card">
+        <a
+          href="map.html"
+          class="menu-link"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <h3 style="display: flex; align-items: center; gap: 8px">
+            🎭 אטרקציות <span style="font-size: 20px">→</span>
+          </h3>
+        </a>
+      </div>
+
+      <div class="menu-card">
+        <a
+          href="tips.html"
+          class="menu-link"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <h3 style="display: flex; align-items: center; gap: 8px">
+            💡 טיפים שימושיים <span style="font-size: 20px">→</span>
+          </h3>
+        </a>
+      </div>
+
+      <div class="menu-card">
+        <a
+          href="flight-info.html"
+          class="menu-link"
+          style="text-decoration: none; color: inherit; display: block"
+        >
+          <h3 style="display: flex; align-items: center; gap: 8px">
+            ✈️ פרטי טיסה <span style="font-size: 20px">→</span>
+          </h3>
+        </a>
+      </div>
+    </aside>
+
+    <main>
+      <!-- Countdown Section -->
+      <div class="countdown-section">
+        <div class="countdown-title">⏰ הספירה לאחור מתחילה!</div>
+        <div class="countdown-container">
+          <div class="countdown-box">
+            <span class="countdown-number" id="days">0</span>
+            <span class="countdown-label">ימים</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="hours">0</span>
+            <span class="countdown-label">שעות</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="minutes">0</span>
+            <span class="countdown-label">דקות</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="seconds">0</span>
+            <span class="countdown-label">שניות</span>
+          </div>
+        </div>
+      </div>
+      <section id="days">
+        <!-- Day 1 -->
+        <div class="card">
+          <div class="day-title">
+            <h2><span class="day-icon">☀️</span> יום ראשון — 23/11</h2>
+            <div class="time">נחיתה 09:40</div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>הגעה למלון</strong></div>
+              <div class="meta">Adria Hotel Prague — פריקה ומנוחה קלה</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/dir/?api=1&destination=Adria+Hotel+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>Trdelník &amp; Coffee — קינוח כשר</strong></div>
+              <div class="meta">כשר — קינוח קל לפני טיול בעיר</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Trdelnik+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>סיור רגוע בעיר העתיקה</strong></div>
+              <div class="meta">
+                כיכר העיר העתיקה, שעון אסטרונומי, נהר הוולטבה
+              </div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/dir/?api=1&destination=Old+Town+Square+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>תצפית — Petřín / גבעת פטרין</strong></div>
+              <div class="meta">הליכה רגועה, נוף על העיר</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Pet%C5%99%C3%ADn+Hill+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>ארוחת ערב — Golem Restaurant</strong></div>
+              <div class="meta">ארוחת ערב כשרה במרכז</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Golem+Restaurant+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <!-- Photo Upload -->
+          <div class="photo-upload" data-day="1">
+            <h4>📸 רגעים מיום ראשון</h4>
+            <input
+              type="file"
+              id="upload-day1"
+              accept="image/*"
+              multiple
+              style="display: none"
+            />
+            <button
+              class="upload-btn"
+              onclick="document.getElementById('upload-day1').click()"
+            >
+              העלאת תמונות
+            </button>
+            <div class="photo-preview" id="preview-day1"></div>
+            <div class="photo-count" id="count-day1"></div>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="card">
+          <div class="day-title">
+            <h2><span class="day-icon">🌸</span> יום שני — 24/11</h2>
+            <div class="time">יום פארקים ותצפיות</div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>פארק Grébovka (Havlíčkovy sady)</strong></div>
+              <div class="meta">טיול בוקר, צילומים, טבע עירוני</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Havl%C3%AD%C4%8Dkovy+sady+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>Vyšehrad</strong></div>
+              <div class="meta">מצודה ותצפיות</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Vy%C5%A1ehrad+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>Primark (Wenceslas Square)</strong></div>
+              <div class="meta">עצירה קצרה (קניות אופציונלית)</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Primark+V%C3%A1clavsk%C3%A9+N%C3%A1m%C4%9Bst%C3%AD+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>מזללה (Mizlala) — ארוחת ערב כשרה</strong></div>
+              <div class="meta">מטבח ישראלי/מזרחי</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Mizlala+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <!-- Photo Upload -->
+          <div class="photo-upload" data-day="2">
+            <h4>📸 רגעים מיום שני</h4>
+            <input
+              type="file"
+              id="upload-day2"
+              accept="image/*"
+              multiple
+              style="display: none"
+            />
+            <button
+              class="upload-btn"
+              onclick="document.getElementById('upload-day2').click()"
+            >
+              העלאת תמונות
+            </button>
+            <div class="photo-preview" id="preview-day2"></div>
+            <div class="photo-count" id="count-day2"></div>
+          </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="card">
+          <div class="day-title">
+            <h2><span class="day-icon">🏰</span> יום שלישי — 25/11</h2>
+            <div class="time">יום הטירה</div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>Pelecinky / Palačinky — קרפים כשרים</strong></div>
+              <div class="meta">בוקר של קרפים ופנקייקים</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Pala%C4%8Dinky+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>Prague Castle (טירת פראג)</strong></div>
+              <div class="meta">ביקור במקום סמוך, חצרות ותצפיות</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Prague+Castle"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>ארוחת ערב — Dinitz Prague (כשר)</strong></div>
+              <div class="meta">בשרים / על האש (אופציה)</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Dinitz+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <!-- Photo Upload -->
+          <div class="photo-upload" data-day="3">
+            <h4>📸 רגעים מיום שלישי</h4>
+            <input
+              type="file"
+              id="upload-day3"
+              accept="image/*"
+              multiple
+              style="display: none"
+            />
+            <button
+              class="upload-btn"
+              onclick="document.getElementById('upload-day3').click()"
+            >
+              העלאת תמונות
+            </button>
+            <div class="photo-preview" id="preview-day3"></div>
+            <div class="photo-count" id="count-day3"></div>
+          </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="card">
+          <div class="day-title">
+            <h2><span class="day-icon">🎨</span> יום רביעי — 26/11</h2>
+            <div class="time">תרבות ותצפיות</div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>גבעת פטרין (Petřín)</strong></div>
+              <div class="meta">הליכה/מגדל תצפית אם פתוח</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=Pet%C5%99%C3%ADn+Hill+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>המוזיאון הלאומי</strong></div>
+              <div class="meta">בצמוד לכיכר ואצלב</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=National+Museum+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>ארוחת ערב — King Solomon (כשר)</strong></div>
+              <div class="meta">אפשרות גורמה בשרית</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/search/?api=1&query=King+Solomon+Prague"
+                target="_blank"
+                rel="noopener"
+                >ניווט</a
+              >
+            </div>
+          </div>
+
+          <!-- Photo Upload -->
+          <div class="photo-upload" data-day="4">
+            <h4>📸 רגעים מיום רביעי</h4>
+            <input
+              type="file"
+              id="upload-day4"
+              accept="image/*"
+              multiple
+              style="display: none"
+            />
+            <button
+              class="upload-btn"
+              onclick="document.getElementById('upload-day4').click()"
+            >
+              העלאת תמונות
+            </button>
+            <div class="photo-preview" id="preview-day4"></div>
+            <div class="photo-count" id="count-day4"></div>
+          </div>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="card">
+          <div class="day-title">
+            <h2><span class="day-icon">✈️</span> יום חמישי — 27/11</h2>
+            <div class="time">יום חזרה</div>
+          </div>
+
+          <div class="item">
+            <div class="left">
+              <div><strong>יציאה לשדה</strong></div>
+              <div class="meta">מטרו A ל־Nádraží Veleslavín → קו 59</div>
+            </div>
+            <div>
+              <a
+                class="link"
+                href="https://www.google.com/maps/dir/?api=1&destination=Prague+Airport"
+                target="_blank"
+                rel="noopener"
+                >ניווט לשדה</a
+              >
+            </div>
+          </div>
+
+          <!-- Photo Upload -->
+          <div class="photo-upload" data-day="5">
+            <h4>📸 רגעים מיום חמישי</h4>
+            <input
+              type="file"
+              id="upload-day5"
+              accept="image/*"
+              multiple
+              style="display: none"
+            />
+            <button
+              class="upload-btn"
+              onclick="document.getElementById('upload-day5').click()"
+            >
+              העלאת תמונות
+            </button>
+            <div class="photo-preview" id="preview-day5"></div>
+            <div class="photo-count" id="count-day5"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Gallery Button -->
+    <!-- Gallery Modal -->
+    <div class="gallery-modal" id="galleryModal">
+      <div class="gallery-content">
+        <button class="gallery-close" id="galleryClose">×</button>
+        <h2 class="gallery-title">💕 פראג שלנו - זיכרונות מתוקים 💕</h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </div>
+
+    <script>
+      // Menu Toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const sideMenu = document.getElementById("sideMenu");
+      const menuOverlay = document.getElementById("menuOverlay");
+
+      function toggleMenu() {
+        menuToggle.classList.toggle("active");
+        sideMenu.classList.toggle("active");
+        menuOverlay.classList.toggle("active");
+      }
+
+      menuToggle.addEventListener("click", toggleMenu);
+      menuOverlay.addEventListener("click", toggleMenu);
+
+      // Countdown Timer
+      const flightDate = new Date("2025-11-23T06:35:00").getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = flightDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+        document.getElementById("seconds").textContent = seconds;
+
+        if (distance < 0) {
+          document.querySelector(".countdown-subtitle").textContent =
+            "🎉 אנחנו בפראג! 🎉";
+        }
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Photo Upload System
+      const allPhotos = JSON.parse(
+        localStorage.getItem("praguePhotos") || "[]"
+      );
+
+      function updatePhotoCount() {
+        const total = allPhotos.length;
+        document.getElementById("totalPhotos").textContent = total;
+        document.getElementById("galleryBtn").style.display =
+          total > 0 ? "flex" : "none";
+      }
+
+      function savePhotos() {
+        localStorage.setItem("praguePhotos", JSON.stringify(allPhotos));
+        updatePhotoCount();
+      }
+
+      // Handle file uploads for each day
+      for (let day = 1; day <= 5; day++) {
+        const input = document.getElementById(`upload-day${day}`);
+        if (!input) continue;
+
+        input.addEventListener("change", function (e) {
+          const files = Array.from(e.target.files);
+          const preview = document.getElementById(`preview-day${day}`);
+          const count = document.getElementById(`count-day${day}`);
+
+          files.forEach((file) => {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+              const photoData = {
+                day: day,
+                url: event.target.result,
+                date: new Date().toISOString(),
+                dayName: ["ראשון", "שני", "שלישי", "רביעי", "חמישי"][day - 1],
+              };
+
+              allPhotos.push(photoData);
+
+              // Add to preview
+              const img = document.createElement("img");
+              img.src = event.target.result;
+              preview.appendChild(img);
+
+              savePhotos();
+              updateDayCount(day);
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+      }
+
+      function updateDayCount(day) {
+        const dayPhotos = allPhotos.filter((p) => p.day === day);
+        const count = document.getElementById(`count-day${day}`);
+        if (dayPhotos.length > 0) {
+          count.textContent = `${dayPhotos.length} תמונות הועלו ♡`;
+        }
+      }
+
+      // Load existing photos on page load
+      function loadExistingPhotos() {
+        for (let day = 1; day <= 5; day++) {
+          const dayPhotos = allPhotos.filter((p) => p.day === day);
+          const preview = document.getElementById(`preview-day${day}`);
+
+          if (dayPhotos.length > 0 && preview) {
+            dayPhotos.forEach((photo) => {
+              const img = document.createElement("img");
+              img.src = photo.url;
+              preview.appendChild(img);
+            });
+            updateDayCount(day);
+          }
+        }
+        updatePhotoCount();
+      }
+
+      // Gallery Modal
+      const galleryBtn = document.getElementById("galleryBtn");
+      const galleryModal = document.getElementById("galleryModal");
+      const galleryClose = document.getElementById("galleryClose");
+      const galleryGrid = document.getElementById("galleryGrid");
+
+      galleryBtn.addEventListener("click", function () {
+        galleryModal.classList.add("active");
+        renderGallery();
+      });
+
+      galleryClose.addEventListener("click", function () {
+        galleryModal.classList.remove("active");
+      });
+
+      function renderGallery() {
+        galleryGrid.innerHTML = "";
+
+        // Group photos by day
+        const photosByDay = {};
+        allPhotos.forEach((photo) => {
+          if (!photosByDay[photo.day]) {
+            photosByDay[photo.day] = [];
+          }
+          photosByDay[photo.day].push(photo);
+        });
+
+        // Render each day's photos
+        Object.keys(photosByDay)
+          .sort()
+          .forEach((day) => {
+            photosByDay[day].forEach((photo) => {
+              const item = document.createElement("div");
+              item.className = "gallery-item";
+              item.innerHTML = `
+          <img src="${photo.url}" alt="יום ${photo.dayName}">
+          <div class="gallery-item-info">יום ${photo.dayName}</div>
+        `;
+              galleryGrid.appendChild(item);
+            });
+          });
+      }
+
+      // Initialize
+      loadExistingPhotos();
+    </script>
+  </body>
+</html>

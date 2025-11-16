@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>מחשבון הוצאות - פראג</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #ffb5d6;
+        --primary-dark: #ff8fb8;
+        --secondary: #c5a3ff;
+        --bg: #fff8f3;
+        --card-bg: #ffffff;
+        --text: #2d2d2d;
+        --text-light: #6b6b6b;
+        --shadow: rgba(255, 181, 214, 0.15);
+        --border: rgba(255, 181, 214, 0.2);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Assistant",
+          "Heebo", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #fff8f3 0%,
+          #ffe8f0 50%,
+          #f8f0ff 100%
+        );
+        color: var(--text);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 12px 24px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 500;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 181, 214, 0.4);
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 32px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--secondary)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 24px;
+        padding: 28px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 30px var(--shadow);
+        border: 1px solid var(--border);
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .summary-box {
+        padding: 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.1),
+          rgba(197, 163, 255, 0.1)
+        );
+        border-radius: 16px;
+        text-align: center;
+        border: 2px solid var(--border);
+      }
+
+      .summary-label {
+        font-size: 14px;
+        color: var(--text-light);
+        margin-bottom: 8px;
+      }
+
+      .summary-amount {
+        font-size: 32px;
+        font-weight: bold;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--secondary)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .add-expense-form {
+        display: grid;
+        gap: 16px;
+        padding: 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.05),
+          rgba(197, 163, 255, 0.05)
+        );
+        border-radius: 16px;
+        margin-bottom: 24px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      input,
+      select {
+        padding: 12px 16px;
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        font-size: 16px;
+        font-family: inherit;
+        background: white;
+        transition: all 0.3s ease;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .add-btn {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+      }
+
+      .add-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 181, 214, 0.4);
+      }
+
+      .expense-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .expense-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.05),
+          rgba(197, 163, 255, 0.05)
+        );
+        border-radius: 16px;
+        border: 1px solid var(--border);
+      }
+
+      .expense-info {
+        flex: 1;
+      }
+
+      .expense-category {
+        font-size: 14px;
+        color: var(--text-light);
+        margin-bottom: 4px;
+      }
+
+      .expense-description {
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .expense-amount {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--primary-dark);
+        margin-left: 16px;
+      }
+
+      .delete-btn {
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+        transition: all 0.3s ease;
+      }
+
+      .delete-btn:hover {
+        background: #ff5252;
+        transform: scale(1.1);
+      }
+
+      .clear-all-btn {
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 16px;
+      }
+
+      .clear-all-btn:hover {
+        background: #ff5252;
+      }
+
+      h2 {
+        font-size: 24px;
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+
+      @media (max-width: 768px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="nerya-file.html" class="back-btn">← חזרה ללוח הזמנים</a>
+
+      <h1>💰 מחשבון הוצאות הטיול</h1>
+
+      <div class="card">
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="summary-label">סה"כ הוצאות</div>
+            <div class="summary-amount" id="totalExpenses">0 ₪</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">ממוצע ליום</div>
+            <div class="summary-amount" id="avgPerDay">0 ₪</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">מספר הוצאות</div>
+            <div class="summary-amount" id="expenseCount">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>הוסף הוצאה חדשה</h2>
+        <form class="add-expense-form" id="expenseForm">
+          <div class="form-row">
+            <select id="category" required>
+              <option value="">בחר קטגוריה</option>
+              <option value="🍽️ אוכל">🍽️ אוכל</option>
+              <option value="🚇 תחבורה">🚇 תחבורה</option>
+              <option value="🎫 כניסות">🎫 כניסות</option>
+              <option value="🛍️ קניות">🛍️ קניות</option>
+              <option value="🏨 לינה">🏨 לינה</option>
+              <option value="☕ קפה">☕ קפה</option>
+              <option value="🎁 מתנות">🎁 מתנות</option>
+              <option value="💳 אחר">💳 אחר</option>
+            </select>
+            <input
+              type="number"
+              id="amount"
+              placeholder="סכום (₪)"
+              required
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <input
+            type="text"
+            id="description"
+            placeholder="תיאור ההוצאה"
+            required
+          />
+          <button type="submit" class="add-btn">➕ הוסף הוצאה</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>רשימת הוצאות</h2>
+        <div class="expense-list" id="expenseList">
+          <p
+            style="text-align: center; color: var(--text-light); padding: 20px"
+          >
+            טרם הוספת הוצאות. התחילו לתעד! 💕
+          </p>
+        </div>
+        <button class="clear-all-btn" id="clearAll" style="display: none">
+          🗑️ נקה את כל ההוצאות
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let expenses = JSON.parse(localStorage.getItem("pragueExpenses") || "[]");
+
+      function saveExpenses() {
+        localStorage.setItem("pragueExpenses", JSON.stringify(expenses));
+        updateDisplay();
+      }
+
+      function updateDisplay() {
+        const list = document.getElementById("expenseList");
+        const total = expenses.reduce((sum, exp) => sum + exp.amount, 0);
+        const count = expenses.length;
+
+        document.getElementById("totalExpenses").textContent =
+          total.toFixed(2) + " ₪";
+        document.getElementById("avgPerDay").textContent =
+          (total / 5).toFixed(2) + " ₪";
+        document.getElementById("expenseCount").textContent = count;
+
+        if (count === 0) {
+          list.innerHTML =
+            '<p style="text-align: center; color: var(--text-light); padding: 20px;">טרם הוספת הוצאות. התחילו לתעד! 💕</p>';
+          document.getElementById("clearAll").style.display = "none";
+        } else {
+          list.innerHTML = "";
+          expenses.forEach((exp, index) => {
+            const item = document.createElement("div");
+            item.className = "expense-item";
+            item.innerHTML = `
+            <div class="expense-info">
+              <div class="expense-category">${exp.category}</div>
+              <div class="expense-description">${exp.description}</div>
+            </div>
+            <div class="expense-amount">${exp.amount.toFixed(2)} ₪</div>
+            <button class="delete-btn" onclick="deleteExpense(${index})">×</button>
+          `;
+            list.appendChild(item);
+          });
+          document.getElementById("clearAll").style.display = "block";
+        }
+      }
+
+      document
+        .getElementById("expenseForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const category = document.getElementById("category").value;
+          const amount = parseFloat(document.getElementById("amount").value);
+          const description = document.getElementById("description").value;
+
+          expenses.push({
+            category,
+            amount,
+            description,
+            date: new Date().toISOString(),
+          });
+          saveExpenses();
+
+          this.reset();
+        });
+
+      function deleteExpense(index) {
+        if (confirm("למחוק הוצאה זו?")) {
+          expenses.splice(index, 1);
+          saveExpenses();
+        }
+      }
+
+      document
+        .getElementById("clearAll")
+        .addEventListener("click", function () {
+          if (confirm("למחוק את כל ההוצאות? פעולה זו לא ניתנת לביטול!")) {
+            expenses = [];
+            saveExpenses();
+          }
+        });
+
+      // Initialize display
+      updateDisplay();
+    </script>
+  </body>
+</html>

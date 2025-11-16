@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>מסעדות ומאפיות כשרות - פראג</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #ffb5d6;
+        --primary-dark: #ff8fb8;
+        --secondary: #c5a3ff;
+        --accent: #ffd4a3;
+        --bg: #fff8f3;
+        --card-bg: #ffffff;
+        --text: #2d2d2d;
+        --text-light: #6b6b6b;
+        --shadow: rgba(255, 181, 214, 0.15);
+        --border: rgba(255, 181, 214, 0.2);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Assistant",
+          "Heebo", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #fff8f3 0%,
+          #ffe8f0 50%,
+          #f8f0ff 100%
+        );
+        color: var(--text);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 12px 24px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 500;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 181, 214, 0.4);
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 32px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--secondary)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 30px var(--shadow);
+        border: 1px solid var(--border);
+      }
+
+      .restaurant-item {
+        padding: 16px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.05),
+          rgba(197, 163, 255, 0.05)
+        );
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        margin: 12px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .restaurant-item strong {
+        font-size: 18px;
+        color: var(--text);
+      }
+
+      .restaurant-item .meta {
+        color: var(--text-light);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+
+      .nav-btn {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 10px 20px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+        display: inline-block;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 181, 214, 0.4);
+      }
+
+      h2 {
+        font-size: 24px;
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="nerya-file.html" class="back-btn">← חזרה ללוח הזמנים</a>
+
+      <h1>🍽️ מסעדות ומאפיות כשרות בפראג</h1>
+
+      <div class="card">
+        <h2>מסעדות</h2>
+
+        <div class="restaurant-item">
+          <div>
+            <strong>Golem Restaurant</strong>
+            <div class="meta">ערב יום ראשון • מסעדה כשרה מומלצת</div>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Golem+Restaurant+Prague"
+            target="_blank"
+            class="nav-btn"
+            >ניווט</a
+          >
+        </div>
+
+        <div class="restaurant-item">
+          <div>
+            <strong>Mizlala (Mazelab)</strong>
+            <div class="meta">ערב יום שני • מטבח ישראלי/מזרחי</div>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Mizlala+Prague"
+            target="_blank"
+            class="nav-btn"
+            >ניווט</a
+          >
+        </div>
+
+        <div class="restaurant-item">
+          <div>
+            <strong>Chabad Grill</strong>
+            <div class="meta">אופציה לערב • מסעדה כשרה</div>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Chabad+Grill+Prague"
+            target="_blank"
+            class="nav-btn"
+            >ניווט</a
+          >
+        </div>
+
+        <div class="restaurant-item">
+          <div>
+            <strong>Dinitz</strong>
+            <div class="meta">אופציה לערב • בשרים על האש</div>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Dinitz+Prague"
+            target="_blank"
+            class="nav-btn"
+            >ניווט</a
+          >
+        </div>
+
+        <div class="restaurant-item">
+          <div>
+            <strong>King Solomon</strong>
+            <div class="meta">אופציה לערב • מסעדה גורמה</div>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=King+Solomon+Prague"
+            target="_blank"
+            class="nav-btn"
+            >ניווט</a
+          >
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>מאפיות וקינוחים</h2>
+
+        <div class="restaurant-item">
+          <div>
+            <strong>Trdelník & Coffee</strong>
+            <div class="meta">קינוח כשר מסורתי • מומלץ!</div>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Trdelnik+Prague"
+            target="_blank"
+            class="nav-btn"
+            >ניווט</a
+          >
+        </div>
+
+        <div class="restaurant-item">
+          <div>
+            <strong>Mansson</strong>
+            <div class="meta">מאפייה כשרה</div>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Mansson+Bakery+Prague"
+            target="_blank"
+            class="nav-btn"
+            >ניווט</a
+          >
+        </div>
+
+        <div class="restaurant-item">
+          <div>
+            <strong>Le Caveau</strong>
+            <div class="meta">מאפים כשרים</div>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Le+Caveau+Prague"
+            target="_blank"
+            class="nav-btn"
+            >ניווט</a
+          >
+        </div>
+
+        <div class="restaurant-item">
+          <div>
+            <strong>Palačinky / Pelecinky</strong>
+            <div class="meta">קרפים כשרים • בוקר מושלם</div>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Palačinky+Prague"
+            target="_blank"
+            class="nav-btn"
+            >ניווט</a
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

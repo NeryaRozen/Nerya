@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>מפה אינטראקטיבית - פראג</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #ffb5d6;
+        --primary-dark: #ff8fb8;
+        --secondary: #c5a3ff;
+        --bg: #fff8f3;
+        --card-bg: #ffffff;
+        --text: #2d2d2d;
+        --text-light: #6b6b6b;
+        --shadow: rgba(255, 181, 214, 0.15);
+        --border: rgba(255, 181, 214, 0.2);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Assistant",
+          "Heebo", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #fff8f3 0%,
+          #ffe8f0 50%,
+          #f8f0ff 100%
+        );
+        color: var(--text);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 12px 24px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 500;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 181, 214, 0.4);
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 24px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--secondary)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .locations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .nav-btn {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+      }
+
+      .attraction-card {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.08),
+          rgba(197, 163, 255, 0.08)
+        );
+        padding: 24px;
+        border-radius: 16px;
+        border: 2px solid var(--border);
+        transition: all 0.3s ease;
+      }
+
+      .attraction-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px var(--shadow);
+        border-color: var(--primary);
+      }
+
+      .attraction-icon {
+        font-size: 36px;
+        margin-bottom: 12px;
+      }
+
+      .attraction-name {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text);
+      }
+
+      .attraction-desc {
+        font-size: 14px;
+        color: var(--text-light);
+        margin-bottom: 12px;
+        line-height: 1.5;
+      }
+
+      .category-tag {
+        display: inline-block;
+        padding: 6px 12px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.2),
+          rgba(197, 163, 255, 0.2)
+        );
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 12px;
+        color: var(--text);
+      }
+
+      @media (max-width: 768px) {
+        .map-frame {
+          height: 400px;
+        }
+
+        .locations-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="nerya-file.html" class="back-btn">← חזרה ללוח הזמנים</a>
+
+      <h1>🎭 אטרקציות מומלצות - פראג</h1>
+
+      <div id="attractionsList">
+        <!-- Attractions will be displayed here -->
+      </div>
+    </div>
+
+    <script>
+      const attractions = [
+        {
+          icon: "🏰",
+          name: "טירת פראג (Prague Castle)",
+          desc: "אחת הטירות הגדולות בעולם, נוף מרהיב על העיר, ארמון מלכותי היסטורי",
+          category: "היסטוריה וטירות",
+          coords: "Prague+Castle%2C+119+08+Prague+1%2C+Czechia",
+        },
+        {
+          icon: "🌉",
+          name: "הגשר הישן (Charles Bridge)",
+          desc: "גשר אבן מפורסם מהמאה ה-14, פסלים בארוק, נוף לנהר ולטאבה",
+          category: "אתרים אייקוניים",
+          coords: "Charles+Bridge%2C+Prague",
+        },
+        {
+          icon: "🕍",
+          name: "הרובע היהודי (Josefov)",
+          desc: "בתי כנסת עתיקים, בית קברות יהודי היסטורי, מוזיאון יהודי",
+          category: "תרבות ומורשת",
+          coords: "Jewish+Quarter%2C+Prague",
+        },
+        {
+          icon: "⏰",
+          name: "השעון האסטרונומי (Astronomical Clock)",
+          desc: "שעון מימי הביניים מפורסם בכיכר העיר העתיקה, הצגה כל שעה",
+          category: "אתרים אייקוניים",
+          coords: "Prague+Astronomical+Clock",
+        },
+        {
+          icon: "🏛️",
+          name: "כיכר העיר העתיקה (Old Town Square)",
+          desc: "לב העיר ההיסטורית, אדריכלות מרהיבה, מסעדות ובתי קפה",
+          category: "כיכרות ורחובות",
+          coords: "Old+Town+Square%2C+Prague",
+        },
+        {
+          icon: "🗼",
+          name: "מגדל פטרין (Petřín Tower)",
+          desc: "מצפה תצפית בגובה 63 מטר, נוף פנורמי על העיר, גן יפהפה",
+          category: "נופים ותצפיות",
+          coords: "Pet%C5%99%C3%ADnsk%C3%A9+sady%2C+118+00+Praha+1",
+        },
+        {
+          icon: "⛪",
+          name: "כנסיית סנט ויטוס (St. Vitus Cathedral)",
+          desc: "קתדרלה גותית מרהיבה בתוך טירת פראג, ויטראז'ים מדהימים",
+          category: "כנסיות ומבנים דתיים",
+          coords: "St.+Vitus+Cathedral%2C+Prague",
+        },
+        {
+          icon: "🚶",
+          name: "הרחוב הצר ביותר בפראג",
+          desc: "סמטה צרה מפורסמת עם רמזור להולכי רגל, אזור מקסים",
+          category: "אתרים ייחודיים",
+          coords: "Vinice%C4%8Dn%C3%A1+47%2F2%2C+110+00+Prague+1",
+        },
+        {
+          icon: "🎨",
+          name: "בית הריקוד (Dancing House)",
+          desc: "אדריכלות מודרנית ייחודית, מסעדה עם נוף בגג, חוויה ויזואלית",
+          category: "אדריכלות מודרנית",
+          coords: "Dancing+House%2C+Prague",
+        },
+        {
+          icon: "🛶",
+          name: "השכרת סירות פדלים בנהר",
+          desc: "שייט רומנטי בנהר ולטאבה, נוף לגשר הישן ולטירה",
+          category: "פעילויות חוץ",
+          coords: "Boat+Rentals+Vltava+River+Prague",
+        },
+        {
+          icon: "🎭",
+          name: "התיאטרון הלאומי (National Theatre)",
+          desc: "תיאטרון מפואר בסגנון ניאו-רנסנס, הצגות אופרה ובלט",
+          category: "תרבות ובידור",
+          coords: "National+Theatre%2C+Prague",
+        },
+        {
+          icon: "🏯",
+          name: "טירת טרויה (Trojský Zámek)",
+          desc: "ארמון בארוק מרהיב עם גן בוטני, אווירה שקטה ונעימה",
+          category: "היסטוריה וטירות",
+          coords: "Troja+Palace%2C+Prague",
+        },
+        {
+          icon: "🌸",
+          name: "הגן הבוטני של פראג",
+          desc: "גן ענק עם צמחייה מכל העולם, חממות טרופיות, אווירה רגועה",
+          category: "טבע וגנים",
+          coords: "Prague+Botanical+Garden",
+        },
+        {
+          icon: "🎪",
+          name: "גן הוויטקוב (Vítkov Hill)",
+          desc: "פארק גדול עם אנדרטה לאומית, נוף פנורמי על העיר",
+          category: "נופים ותצפיות",
+          coords: "V%C3%ADtkov+Hill%2C+Prague",
+        },
+        {
+          icon: "🏛️",
+          name: "כיכר ונצלאס (Wenceslas Square)",
+          desc: "כיכר ראשית ענקית, קניות, מסעדות, חיי לילה תוססים",
+          category: "כיכרות ורחובות",
+          coords: "Wenceslas+Square%2C+Prague",
+        },
+        {
+          icon: "🖼️",
+          name: "מוזיאון הקומוניזם",
+          desc: "מוזיאון מרתק על תקופת המשטר הקומוניסטי בצ'כיה",
+          category: "מוזיאונים",
+          coords: "Museum+of+Communism%2C+Prague",
+        },
+        {
+          icon: "🛍️",
+          name: "רחוב פריז (Pařížská)",
+          desc: "רחוב יוקרתי עם חנויות מעצבים, קפה ואווירה אלגנטית",
+          category: "קניות ואופנה",
+          coords:
+            "Pa%C5%99%C3%AD%C5%BEsk%C3%A1%2C+110+00+Star%C3%A9+M%C4%9Bsto",
+        },
+        {
+          icon: "🎡",
+          name: "פארק לטנה (Letná Park)",
+          desc: "פארק גדול עם נוף מדהים, מטרונום ענק, אידיאלי לפיקניק",
+          category: "טבע וגנים",
+          coords: "Letn%C3%A1+Park%2C+Prague",
+        },
+        {
+          icon: "🏰",
+          name: "ארמון וולנשטיין (Wallenstein Palace)",
+          desc: "ארמון בארוק עם גנים מטופחים, גלריה לאמנות, טווסים חופשיים",
+          category: "היסטוריה וטירות",
+          coords: "Wallenstein+Palace%2C+Prague",
+        },
+        {
+          icon: "🌉",
+          name: "גשר הלגיונים (Legion Bridge)",
+          desc: "גשר יפה עם נוף לטירה ולתיאטרון הלאומי, פחות תיירותי",
+          category: "אתרים אייקוניים",
+          coords: "Legion+Bridge%2C+Prague",
+        },
+      ];
+
+      function displayAttractions() {
+        const container = document.getElementById("attractionsList");
+
+        container.innerHTML =
+          '<div class="locations-grid">' +
+          attractions
+            .map(
+              (attr) => `
+          <div class="attraction-card">
+            <div class="attraction-icon">${attr.icon}</div>
+            <div class="category-tag">${attr.category}</div>
+            <div class="attraction-name">${attr.name}</div>
+            <div class="attraction-desc">${attr.desc}</div>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${attr.coords}" 
+               target="_blank" class="nav-btn">🧭 ניווט</a>
+          </div>
+        `
+            )
+            .join("") +
+          "</div>";
+      }
+
+      // Initialize with attractions
+      displayAttractions();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>תחבורה ציבורית - פראג</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #ffb5d6;
+        --primary-dark: #ff8fb8;
+        --secondary: #c5a3ff;
+        --bg: #fff8f3;
+        --card-bg: #ffffff;
+        --text: #2d2d2d;
+        --text-light: #6b6b6b;
+        --shadow: rgba(255, 181, 214, 0.15);
+        --border: rgba(255, 181, 214, 0.2);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Assistant",
+          "Heebo", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #fff8f3 0%,
+          #ffe8f0 50%,
+          #f8f0ff 100%
+        );
+        color: var(--text);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 12px 24px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 500;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 15px rgba(255, 181, 214, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 181, 214, 0.4);
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 32px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--secondary)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 24px;
+        padding: 28px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 30px var(--shadow);
+        border: 1px solid var(--border);
+      }
+
+      h2 {
+        font-size: 24px;
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+
+      .info-box {
+        padding: 16px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.05),
+          rgba(197, 163, 255, 0.05)
+        );
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        margin: 12px 0;
+        line-height: 1.8;
+        font-size: 16px;
+      }
+
+      .badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        margin: 8px 8px 0 0;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      ul li {
+        padding: 12px;
+        margin: 8px 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 181, 214, 0.05),
+          rgba(197, 163, 255, 0.05)
+        );
+        border-radius: 12px;
+        position: relative;
+        padding-right: 30px;
+      }
+
+      ul li::before {
+        content: "🚇";
+        position: absolute;
+        right: 8px;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="nerya-file.html" class="back-btn">← חזרה ללוח הזמנים</a>
+
+      <h1>🚇 תחבורה ציבורית בפראג</h1>
+
+      <div class="card">
+        <h2>מידע כללי</h2>
+        <div class="info-box">
+          <strong>קו 59</strong> — קו ישיר מהשדה למרכז העיר<br />
+          <strong>מטרו A</strong> — קו ירוק, עובר דרך המלון והאטרקציות<br />
+          <strong>מטרו C</strong> — קו אדום, מועיל לאטרקציות מסוימות<br /><br />
+          מומלץ להוריד את אפליקציות הניווט לשימוש בזמן אמת!
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>אפליקציות מומלצות</h2>
+        <div>
+          <a href="https://moovitapp.com/" target="_blank" class="badge"
+            >📱 Moovit</a
+          >
+          <a href="https://www.google.com/maps" target="_blank" class="badge"
+            >🗺️ Google Maps</a
+          >
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>קווים חשובים</h2>
+        <ul>
+          <li>קו 59 מהשדה לתחנת Nádraží Veleslavín (מטרו A)</li>
+          <li>מטרו A: Můstek (ליד המלון) → העיר העתיקה</li>
+          <li>מטרו C: Vyšehrad (למצודה ולנוף)</li>
+          <li>טראם 22: עובר דרך אטרקציות מרכזיות</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>כרטיסים</h2>
+        <div class="info-box">
+          <strong>כרטיס ליום אחד:</strong> כ-110 CZK (כולל מטרו, אוטובוסים
+          וטראמים)<br />
+          <strong>כרטיס ל-3 ימים:</strong> כ-310 CZK<br />
+          <strong>כרטיס בודד (90 דקות):</strong> כ-32 CZK<br /><br />
+          ניתן לקנות במכונות בתחנות או באפליקציית PID Lítačka
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
